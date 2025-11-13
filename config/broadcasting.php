@@ -66,6 +66,24 @@ return [
             'driver' => 'null',
         ],
 
+        'reverb' => [
+            'driver' => 'reverb',
+            'key' => env('REVERB_APP_KEY', 'local'),
+            'secret' => env('REVERB_APP_SECRET', 'local'),
+            'app_id' => env('REVERB_APP_ID', 'local'),
+            'options' => [
+                'host' => env('REVERB_HOST', '127.0.0.1'),
+                'port' => (int) env('REVERB_PORT', 8080),
+                'scheme' => env('REVERB_SCHEME', 'http'),
+                'useTLS' => false,
+            ],
+            'client' => [
+                'host' => env('REVERB_SERVER_HOST', '127.0.0.1'),
+                'port' => (int) env('REVERB_SERVER_PORT', 8080),
+                'scheme' => env('REVERB_SCHEME', 'http'),
+            ],
+        ],
+
     ],
 
 ];
