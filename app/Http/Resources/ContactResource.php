@@ -14,7 +14,7 @@ class ContactResource extends JsonResource
             'email'        => $this->email,
             'phone'        => $this->phone,
             'score'        => $this->score,
-            'processed_at' => optional($this->processed_at)?->toISOString(),
+            'processed_at' => $this->processed_at?->toISOString(),
             'created_at'   => $this->created_at?->toISOString(),
             'updated_at'   => $this->updated_at?->toISOString(),
             'deleted_at'   => $this->deleted_at?->toISOString(),

@@ -15,20 +15,19 @@ class ContactScoreProcessed implements ShouldBroadcast
 
     public function __construct(public Contact $contact) {}
 
+    /**
+     * @return \Illuminate\Broadcasting\Channel
+     */
     public function broadcastOn(): Channel
     {
-        // Canal público por contato
         return new Channel('contacts.' . $this->contact->id);
     }
 
-    public function broadcastAs(): string
-    {
-        return 'ContactScoreProcessed';
-    }
-
+    /**
+     * @return array
+     */
     public function broadcastWith(): array
     {
-        // Envia payload serializado conforme Resource
-        return (new ContactResource($this->contact))->resolve();
+        return (new ContactResource($this->contact))->toArray(request());
     }
 }

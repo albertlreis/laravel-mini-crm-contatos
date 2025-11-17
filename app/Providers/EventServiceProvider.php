@@ -3,7 +3,7 @@
 namespace App\Providers;
 
 use App\Events\ContactScoreProcessed;
-use App\Listeners\LogContactScoreProcessed;
+use App\Listeners\LogContactScore;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -20,7 +20,7 @@ class EventServiceProvider extends ServiceProvider
             SendEmailVerificationNotification::class,
         ],
         ContactScoreProcessed::class => [
-            LogContactScoreProcessed::class,
+            LogContactScore::class,
         ],
     ];
 

@@ -11,12 +11,13 @@ class UpdateContactRequest extends FormRequest
 
     public function rules(): array
     {
-        $id = $this->route('id') ?? $this->route('contact');
+        $id = $this->route('contact');
+
         return [
             'name'  => ['sometimes','required','string','max:255'],
             'email' => [
                 'sometimes','required','email','max:255',
-                Rule::unique('contacts','email')->ignore($id)
+                Rule::unique('contacts','email')->ignore($id),
             ],
             'phone' => ['sometimes','required','string','max:50'],
         ];

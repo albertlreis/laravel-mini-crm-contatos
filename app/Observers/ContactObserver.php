@@ -7,14 +7,24 @@ use Illuminate\Support\Facades\Log;
 
 class ContactObserver
 {
+    /**
+     * @param \App\Models\Contact $contact
+     * @return void
+     */
     public function saving(Contact $contact): void
     {
-        // Normaliza telefone: apenas dígitos
-        $contact->phone = preg_replace('/\D+/', '', (string) $contact->phone);
+        $contact->phone = preg_replace('/\D+/', '', $contact->phone);
     }
 
+    /**
+     * @param \App\Models\Contact $contact
+     * @return void
+     */
     public function created(Contact $contact): void
     {
-        Log::info('Contact created', ['id' => $contact->id, 'email' => $contact->email]);
+        Log::channel('contact')->info('Contact created', [
+            'id' => $contact->id,
+            'email' => $contact->email,
+        ]);
     }
 }

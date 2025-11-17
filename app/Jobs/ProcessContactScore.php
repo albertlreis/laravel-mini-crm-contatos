@@ -9,24 +9,43 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class ProcessContactScore implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public function __construct(public Contact $contact) {}
+    public function __construct(public int $contactId) {}
 
+    /**
+     * @return void
+     * @throws \Random\RandomException
+     * @throws \Throwable
+     */
     public function handle(): void
     {
-        // Simula carga pesada
-        sleep(2);
+        try {
+            // Simulação de processamento pesado
+            sleep(2);
 
-        $score = random_int(0, 100);
-        $this->contact->forceFill([
-            'score' => $score,
-            'processed_at' => now(),
-        ])->save();
+            $contact = Contact::findOrFail($this->contactId);
 
-        ContactScoreProcessed::dispatch($this->contact);
+            $score = random_int(0, 100);
+
+            $contact->forceFill([
+                'score' => $score,
+                'processed_at' => now(),
+            ])->save();
+
+            ContactScoreProcessed::dispatch($contact);
+
+        } catch (Throwable $e) {
+            Log::error('Score process failed', [
+                'contact_id' => $this->contactId,
+                'error' => $e->getMessage(),
+            ]);
+            throw $e;
+        }
     }
 }

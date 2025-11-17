@@ -20,11 +20,11 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::prefix('contacts')->group(function () {
-    Route::get('/',        [ContactController::class, 'index']);
-    Route::post('/',       [ContactController::class, 'store']);
-    Route::get('{id}',     [ContactController::class, 'show']);
-    Route::put('{id}',     [ContactController::class, 'update']);
-    Route::delete('{id}',  [ContactController::class, 'destroy']);
+    Route::get('/',              [ContactController::class, 'index']);
+    Route::post('/',             [ContactController::class, 'store']);
+    Route::get('{contact}',      [ContactController::class, 'show']);
+    Route::put('{contact}',      [ContactController::class, 'update']);
+    Route::delete('{contact}',   [ContactController::class, 'destroy']);
 
-    Route::post('{id}/process-score', [ContactController::class, 'processScore']);
+    Route::post('{contact}/process-score', [ContactController::class, 'processScore']);
 });

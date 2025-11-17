@@ -5,7 +5,7 @@ namespace App\Listeners;
 use App\Events\ContactScoreProcessed;
 use Illuminate\Support\Facades\Log;
 
-class LogContactScoreProcessed
+class LogContactScore
 {
     public function handle(ContactScoreProcessed $event): void
     {
