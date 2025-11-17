@@ -10,10 +10,6 @@ use App\Models\User;
 
 class AuthController extends Controller
 {
-    /**
-     * @param \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\JsonResponse
-     */
     public function register(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -31,10 +27,6 @@ class AuthController extends Controller
         return response()->json(['message' => 'User registered'], 201);
     }
 
-    /**
-     * @param \Illuminate\Http\Request $request
-     * @return array|\Illuminate\Http\JsonResponse|mixed
-     */
     public function login(Request $request)
     {
         $validated = $request->validate([
@@ -42,11 +34,10 @@ class AuthController extends Controller
             'password' => 'required|string',
         ]);
 
-        // Credenciais do Password Grant Client
         $clientId     = config('passport.password_client_id');
         $clientSecret = config('passport.password_client_secret');
 
-        // Envia requisição para o endpoint oauth/token
+        // 🔥 Envio para oauth/token
         $response = Http::asForm()->post(url('/oauth/token'), [
             'grant_type'    => 'password',
             'client_id'     => $clientId,
@@ -63,22 +54,18 @@ class AuthController extends Controller
         return $response->json();
     }
 
-    /**
-     * @param \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\JsonResponse
-     */
     public function me(Request $request): JsonResponse
     {
         return response()->json($request->user());
     }
 
-    /**
-     * @param \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\JsonResponse
-     */
     public function logout(Request $request): JsonResponse
     {
-        $request->user()->token()->revoke();
+        $token = $request->user()->token();
+
+        if ($token && $token->id) {
+            $token->revoke();
+        }
 
         return response()->json(['message' => 'Logged out']);
     }

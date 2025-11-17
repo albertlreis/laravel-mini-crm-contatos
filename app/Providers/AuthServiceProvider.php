@@ -23,6 +23,8 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
+        Passport::ignoreRoutes();
+
         // Registra os escopos (opcional)
         Passport::tokensCan([
             'basic' => 'Basic user operations',
