@@ -14,8 +14,7 @@ class ContactCrudTest extends TestCase
 
     private function authenticate()
     {
-        $user = User::factory()->create();
-        Passport::actingAs($user);
+        Passport::actingAs(User::factory()->create());
     }
 
     public function test_can_create_contact(): void

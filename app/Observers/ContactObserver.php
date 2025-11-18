@@ -4,27 +4,35 @@ namespace App\Observers;
 
 use App\Models\Contact;
 use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class ContactObserver
 {
     /**
-     * @param \App\Models\Contact $contact
-     * @return void
+     * Normaliza o número de telefone removendo tudo que não for dígito.
      */
     public function saving(Contact $contact): void
     {
-        $contact->phone = preg_replace('/\D+/', '', $contact->phone);
+        if (!empty($contact->phone)) {
+            $contact->phone = preg_replace('/\D+/', '', $contact->phone);
+        }
     }
 
     /**
-     * @param \App\Models\Contact $contact
-     * @return void
+     * Loga a criação do contato no canal "contact".
      */
     public function created(Contact $contact): void
     {
-        Log::channel('contact')->info('Contact created', [
-            'id' => $contact->id,
-            'email' => $contact->email,
-        ]);
+        try {
+            Log::channel('contact')->info('Contact created', [
+                'id' => $contact->id,
+                'email' => $contact->email,
+            ]);
+        } catch (Throwable) {
+            Log::info('Contact created', [
+                'id' => $contact->id,
+                'email' => $contact->email,
+            ]);
+        }
     }
 }
